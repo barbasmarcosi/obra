@@ -1,0 +1,3 @@
+
+.demo-chooser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:24px}.demo-chooser button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:9px;text-align:left;padding:7px;min-width:0;background:#fff;border-radius:12px}.demo-chooser img{width:52px;height:42px;object-fit:cover;border-radius:5px}.demo-chooser button span{font-size:12px;overflow-wrap:anywhere}.demo-chooser button span:last-child{font-size:16px}
+@media(max-width:580px){.demo-chooser{grid-template-columns:1fr;gap:6px}.demo-chooser button{grid-template-columns:64px minmax(0,1fr) auto}.demo-chooser img{width:64px;height:42px}.demo-chooser button span{font-size:13px}}

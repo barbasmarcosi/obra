@@ -1,0 +1,63 @@
+
+/* Industry-specific art direction and composable gallery primitives. */
+.edition-5.studio{--gutter:clamp(22px,5.6vw,96px)}
+.edition-5.studio .site-nav{position:relative;z-index:3}
+.edition-5.studio .headline-inner{display:inline-block;max-width:100%}
+.edition-5.trade-detail .site-brand strong{font-family:'Space Grotesk Variable',sans-serif;text-transform:uppercase;font-weight:800;letter-spacing:-.06em}
+.edition-5.trade-detail .studio-monogram{transform:skewX(-8deg);background:var(--accent);color:var(--accent-ink);border:0}
+.edition-5.trade-detail.editorial .cinema{min-height:clamp(600px,88svh,1100px)}
+.edition-5.trade-detail.editorial .cinema .hero-copy{width:min(1050px,95%)}
+.edition-5.trade-detail.editorial .cinema h1{font-size:clamp(4rem,9.6vw,10.8rem);max-width:11ch}
+.edition-5.trade-detail .photo-open{border-radius:0}
+.edition-5.trade-wood .site-brand strong,.edition-5.trade-photo .site-brand strong{font-family:'Newsreader Variable',Georgia,serif;font-weight:500}
+.edition-5.trade-wood .studio-monogram{border-radius:50%}
+.edition-5.trade-wood.gallery .atelier{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,5vw,90px);align-items:center;padding:clamp(40px,6vw,96px) var(--gutter)}
+.edition-5.trade-wood.gallery .atelier h1{font-size:clamp(3.9rem,7.6vw,8.5rem);max-width:9ch;font-weight:430}
+.edition-5.trade-wood.gallery .atelier .hero-copy{margin:0}
+.edition-5.trade-wood.gallery .atelier .hero-media{height:clamp(400px,57vw,720px)}
+.edition-5.trade-wood .atelier-bottom{align-items:flex-start;flex-direction:column}
+.edition-5.trade-wood .services{gap:clamp(30px,9vw,130px)}
+.edition-5.trade-wood .service-image{aspect-ratio:4/5}
+.edition-5.trade-wood .site-cta{border-radius:40px}
+.edition-5.trade-build .studio-monogram{background:var(--action);color:white;border:0}
+.edition-5.trade-build.service .impact{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(24px,4vw,58px)}
+.edition-5.trade-build .impact .hero-media{height:clamp(380px,50vw,690px)}
+.edition-5.trade-build .impact h1{font-weight:680;max-width:9ch}
+.edition-5.trade-build .impact-detail{width:30%;right:-6px}
+.edition-5.trade-build .services .service-image{aspect-ratio:16/10}
+.edition-5.trade-photo .studio-monogram{border:0;width:auto;font-size:34px}
+.edition-5.trade-photo.gallery .atelier .hero-copy{text-align:center;margin:auto auto clamp(24px,5vw,60px);width:100%}
+.edition-5.trade-photo.gallery .atelier h1{margin:auto;font-size:clamp(4.4rem,11.5vw,13rem);max-width:10ch;font-weight:390}
+.edition-5.trade-photo.gallery .atelier .eyebrow{justify-content:center}
+.edition-5.trade-photo.gallery .atelier-bottom{justify-content:center;align-items:center;flex-direction:column}
+.edition-5.trade-photo.gallery .atelier .hero-copy p{margin:auto}
+.edition-5.trade-photo.gallery .atelier .hero-media{height:clamp(330px,56vw,750px)}
+.edition-5.studio .gallery-mode-sequence .photo-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(25px,5vw,76px)}
+.edition-5.studio .gallery-mode-sequence .photo-grid figure{grid-column:2/12;margin:0;max-height:none}
+.edition-5.studio .gallery-mode-sequence .photo-grid figure:nth-child(even){grid-column:5/13}
+.edition-5.studio .gallery-mode-sequence .photo-grid figure:nth-child(3n){grid-column:1/9}
+.edition-5.studio .gallery-mode-sequence .photo-grid figure:first-child .photo-open{aspect-ratio:16/10}
+.edition-5.studio .gallery-mode-sequence .photo-grid figure:nth-child(even) .photo-open{aspect-ratio:4/5}
+.edition-5.studio .gallery-mode-strip .photo-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;scrollbar-width:thin;gap:clamp(12px,2vw,28px);padding-bottom:16px;overscroll-behavior-inline:contain}
+.edition-5.studio .gallery-mode-strip .photo-grid figure{flex:0 0 46%;min-width:0;margin:0;max-height:none;scroll-snap-align:start}
+.edition-5.studio .gallery-mode-strip .photo-grid .photo-open{aspect-ratio:4/5;max-height:none}
+.edition-5.studio .gallery-mode-strip .photo-grid.count-1 figure{flex-basis:100%}
+.edition-5.studio .gallery-mode-strip .photo-grid.count-1 .photo-open{aspect-ratio:16/9}
+.rail-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.rail-toolbar>div{display:flex;gap:8px}.rail-position{font-size:12px;font-weight:700;letter-spacing:.12em}
+.rail-toolbar button{border:1px solid currentColor;color:inherit;background:transparent;border-radius:50%;width:46px;height:46px;font:500 22px/1 system-ui;cursor:pointer}.rail-toolbar button:disabled{opacity:.36;cursor:default}.rail-toolbar button:hover:not(:disabled){background:var(--accent);color:var(--accent-ink)}
+.edition-5.studio .demo-credits{font-size:11px;text-decoration:underline;opacity:.8}
+@media(max-width:700px){
+.edition-5.studio{--gutter:20px}
+.edition-5.trade-detail.editorial .cinema{min-height:clamp(530px,78svh,740px)}
+.edition-5.trade-detail.editorial .cinema h1{font-size:clamp(3.3rem,13.5vw,5.7rem)}
+.edition-5.trade-wood.gallery .atelier,.edition-5.trade-build.service .impact{display:flex;flex-direction:column;align-items:stretch;gap:26px}
+.edition-5.trade-wood.gallery .atelier h1,.edition-5.trade-photo.gallery .atelier h1{font-size:clamp(3.4rem,14vw,6rem)}
+.edition-5.trade-wood.gallery .atelier .hero-media,.edition-5.trade-photo.gallery .atelier .hero-media,.edition-5.trade-build .impact .hero-media{height:clamp(300px,82vw,460px)}
+.edition-5.studio .gallery-mode-sequence .photo-grid{display:flex;flex-direction:column;gap:30px}
+.edition-5.studio .gallery-mode-sequence .photo-grid figure{width:100%;margin:0}
+.edition-5.studio .gallery-mode-sequence .photo-grid figure:nth-child(even){width:82%;align-self:flex-end}
+.edition-5.studio .gallery-mode-strip .photo-grid figure{flex-basis:84%}
+.edition-5.studio .gallery-mode-strip .photo-grid.count-1 figure{flex-basis:100%}
+.edition-5.studio .demo-credits{width:auto}
+}
+@media(prefers-reduced-motion:reduce){.edition-5 *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

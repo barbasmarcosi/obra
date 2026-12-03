@@ -9,6 +9,7 @@ COPY src ./src
 COPY scripts ./scripts
 COPY tests/*.test.cjs tests/browser-direction.cjs ./tests/
 COPY tsconfig.json server.cjs admin.cjs optimize.py entrypoint.sh ./
+RUN python3 scripts/demo-images.py
 RUN npm run build && npm run test:unit
 RUN apt-get update && apt-get install -y --no-install-recommends chromium && rm -rf /var/lib/apt/lists/*
 RUN npm run test:browser && rm -rf node_modules
