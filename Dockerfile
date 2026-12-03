@@ -1,5 +1,5 @@
 FROM node:22-bookworm-slim AS runtime-base
-RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pil gosu && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pil gosu ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 FROM runtime-base AS build
 COPY package.json ./
