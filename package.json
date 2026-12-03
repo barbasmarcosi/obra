@@ -1,0 +1,1 @@
+{"name":"obra-web","version":"0.1.0","private":true,"scripts":{"build":"tsc -p tsconfig.json","start":"node server.cjs","test":"python tests/e2e.py"},"devDependencies":{"typescript":"^5.8.3"},"engines":{"node":">=22.13"}}

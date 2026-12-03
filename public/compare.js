@@ -1,0 +1,1 @@
+document.querySelectorAll('.comparison').forEach(el=>{const r=el.querySelector('input');r.addEventListener('input',()=>el.querySelector('.comparison-pics').style.setProperty('--split',r.value+'%'))});
