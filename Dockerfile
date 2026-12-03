@@ -7,12 +7,12 @@ RUN npm install --no-audit --no-fund
 COPY public ./public
 COPY src ./src
 COPY scripts ./scripts
-COPY tests/*.test.cjs tests/browser-direction.cjs ./tests/
+COPY tests/*.test.cjs tests/browser-direction.cjs tests/audit.cjs ./tests/
 COPY tsconfig.json server.cjs admin.cjs optimize.py entrypoint.sh ./
 RUN python3 scripts/demo-images.py
 RUN npm run build && npm run test:unit
 RUN apt-get update && apt-get install -y --no-install-recommends chromium && rm -rf /var/lib/apt/lists/*
-RUN npm run test:browser && rm -rf node_modules
+RUN npm run test:browser && npm run test:audit && rm -rf node_modules
 FROM runtime-base
 COPY --from=build /app /app
 RUN mkdir -p /data && chown -R node:node /app /data && chmod +x /app/entrypoint.sh

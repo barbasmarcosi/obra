@@ -37,6 +37,23 @@ try:
     winner=max(bins,key=bins.get)
     confidence=round(100*bins[winner]/n) if n else 0
     visual={'tone':winner if confidence>=8 else 'neutral','confidence':confidence,'light':round(total/n/255*100) if n else 50,'detail':min(100,round(delta/n/255*200)) if n else 0}
+    pixels=list(sample.getdata())
+    def lum(x,y):
+        r,g,b,a=pixels[y*32+x]
+        return .2126*r+.7152*g+.0722*b
+    weight_sum=sx=sy=active=0
+    for y in range(1,31):
+        for x in range(1,31):
+            if pixels[y*32+x][3]<128: continue
+            edge=abs(lum(x+1,y)-lum(x-1,y))+abs(lum(x,y+1)-lum(x,y-1))
+            weight=max(0,edge-18)
+            if weight:
+                active+=1;weight_sum+=weight;sx+=weight*x;sy+=weight*y
+    if weight_sum<250 or active<5: interest={'x':50,'y':50,'confidence':0}
+    else:
+        x=round(100*sx/weight_sum/31);y=round(100*sy/weight_sum/31)
+        interest={'x':x,'y':y,'confidence':min(100,round(((x-50)**2+(y-50)**2)**.5*2.4))}
+    visual['interest']=interest
     print(json.dumps({'width':bg.width,'height':bg.height,'visual':visual}))
 except Exception:
     sys.exit(2)

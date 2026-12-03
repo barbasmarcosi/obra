@@ -1,0 +1,32 @@
+
+.edition-7 .skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:12px 18px;background:white;color:#111;transform:translateY(-180%);font-weight:750;text-decoration:none}.edition-7 .skip-link:focus{transform:none}
+.edition-7 #main-content:focus{outline:none}.edition-7 [id^="section-"]{scroll-margin-top:105px}
+.edition-7.studio.nav-center .site-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto;gap:12px;justify-items:center;padding-block:22px 12px}
+.edition-7.nav-center .site-nav .site-brand{grid-column:2;grid-row:1}
+.edition-7.nav-center .site-nav nav{grid-column:1/-1;grid-row:2;border-top:1px solid var(--line);width:100%;justify-content:center;padding:12px 0 0}
+.edition-7.nav-center .site-nav .nav-contact{grid-column:3;grid-row:1}
+.edition-7.studio.nav-rail .site-nav{position:sticky;top:0;z-index:10;background:var(--paper);color:var(--ink);box-shadow:0 1px 18px #00000010}
+.edition-7.nav-rail.editorial .site-nav{background:var(--dark);color:white}
+.edition-7.studio .site-nav nav a{min-height:44px;display:inline-flex;align-items:center}
+.edition-7 .site-nav a:focus-visible,.edition-7 .studio-scroll:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.edition-7.studio .service-index{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,7vw,110px);align-items:start}
+.edition-7 .service-index-head .site-cta{margin-top:24px}.edition-7 .service-list{border-top:1px solid currentColor}
+.edition-7 .service-line{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.edition-7 .service-line>span{font-size:11px;font-weight:800;letter-spacing:.12em}
+.edition-7 .service-line p{font-size:clamp(1.1rem,2.5vw,2rem);font-weight:550;letter-spacing:-.045em;line-height:1.25;margin:0;overflow-wrap:anywhere}
+.edition-7.studio .service-canvas{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--dark);color:#fff;padding:var(--gutter)}
+.edition-7 .service-canvas-copy{padding:clamp(25px,6vw,90px);background:var(--soft);min-width:0}
+.edition-7 .service-canvas-copy h2{max-width:16ch}.edition-7 .service-canvas-copy p{white-space:pre-wrap;margin:24px 0}
+.edition-7 .service-canvas .service-image{aspect-ratio:16/8;max-height:620px;width:100%}
+.edition-7.studio .service-canvas .site-cta{background:var(--accent);color:var(--accent-ink)}
+.edition-7 img.focus-smart-left-top{object-position:20% 20%}
+.edition-7 img.focus-smart-left-center{object-position:20% 50%}
+.edition-7 img.focus-smart-left-bottom{object-position:20% 80%}
+.edition-7 img.focus-smart-center-top{object-position:50% 20%}
+.edition-7 img.focus-smart-center-center{object-position:50% 50%}
+.edition-7 img.focus-smart-center-bottom{object-position:50% 80%}
+.edition-7 img.focus-smart-right-top{object-position:80% 20%}
+.edition-7 img.focus-smart-right-center{object-position:80% 50%}
+.edition-7 img.focus-smart-right-bottom{object-position:80% 80%}
+.edition-7.studio .photo-open img.focus-contain,.edition-7.studio .service-image img.focus-contain,.edition-7.studio .impact-detail img.focus-contain{object-fit:contain}
+@media(max-width:700px){.edition-7.studio .site-nav{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:5px}.edition-7.studio .site-nav nav{display:flex;grid-column:1/-1;grid-row:2;justify-content:space-between;gap:8px;overflow-x:auto;width:100%;padding:0}.edition-7.studio .site-nav nav a{font-size:11px;min-height:44px;white-space:nowrap}.edition-7.studio.nav-center .site-nav{grid-template-columns:minmax(0,1fr) auto;justify-items:stretch;padding-block:12px 5px}.edition-7.nav-center .site-nav .site-brand{grid-column:1;grid-row:1}.edition-7.nav-center .site-nav .nav-contact{grid-column:2;grid-row:1}.edition-7.nav-center .site-nav nav{justify-content:space-between;border:0}.edition-7.studio .service-index{grid-template-columns:1fr;gap:25px}.edition-7 .service-line{padding:18px 0}.edition-7 .service-canvas-copy{padding:24px}.edition-7 .service-canvas .service-image{aspect-ratio:4/3}.edition-7 [id^="section-"]{scroll-margin-top:128px}}
