@@ -13,6 +13,30 @@ try:
     im=im.convert('RGBA'); bg=im if logo else Image.new('RGB',im.size,'white')
     if not logo: bg.paste(im,mask=im.getchannel('A'))
     bg.save(sys.argv[1],format='WEBP',lossless=logo,quality=83,method=4)
-    print(json.dumps({'width':bg.width,'height':bg.height}))
+    sample=bg.convert('RGBA').resize((32,32),Image.Resampling.BILINEAR)
+    bins={k:0 for k in ('blue','green','warm','red','violet')}
+    n=total=delta=0
+    prev=None
+    for r,g,b,a in sample.getdata():
+        if a<128:
+            prev=None
+            continue
+        light=.2126*r+.7152*g+.0722*b
+        n+=1; total+=light
+        if prev is not None: delta+=abs(light-prev)
+        prev=light
+        if max(r,g,b)-min(r,g,b)<32 or max(r,g,b)<35: continue
+        if b>r*1.12 and b>g*1.07: tone='blue'
+        elif g>r*1.1 and g>b*1.06: tone='green'
+        elif r>b*1.15 and g>=r*.48 and g>=b*.85: tone='warm'
+        elif r>g*1.22 and r>b*1.1: tone='red'
+        elif b>=g*1.12 and r>=g*1.12: tone='violet'
+        elif g>=r*.97 and b>=r*1.05: tone='blue'
+        else: continue
+        bins[tone]+=1
+    winner=max(bins,key=bins.get)
+    confidence=round(100*bins[winner]/n) if n else 0
+    visual={'tone':winner if confidence>=8 else 'neutral','confidence':confidence,'light':round(total/n/255*100) if n else 50,'detail':min(100,round(delta/n/255*200)) if n else 0}
+    print(json.dumps({'width':bg.width,'height':bg.height,'visual':visual}))
 except Exception:
     sys.exit(2)
