@@ -1,0 +1,6 @@
+
+.art-recommend{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;max-width:320px;flex-shrink:1}
+.inspire-btn{background:#d8f778;color:#203427;border:1px solid #aac96b;box-shadow:0 2px 10px #23422016;font-weight:800}
+.inspire-btn:hover{background:#c9ed6b}
+.inspiration-note{margin:0 0 16px;padding:12px 14px;border-left:3px solid #73954c;background:#f1f6ea;font-size:13px;line-height:1.5;border-radius:7px}
+@media(max-width:760px){.art-recommend{display:grid;grid-template-columns:1fr 1fr;max-width:none}.art-recommend .primary{grid-column:1/-1}.art-recommend button{min-height:44px}}

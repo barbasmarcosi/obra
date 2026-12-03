@@ -1,0 +1,28 @@
+
+/* A manual photographic reel, layered depth and graceful static fallback. */
+.edition-6.studio .hero-media.hero-reel{position:relative;isolation:isolate}
+.edition-6.studio .cinema .hero-media.hero-reel{position:absolute;inset:0;z-index:-2}
+.edition-6 .hero-slide{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none}
+.edition-6 .hero-slide.is-current{opacity:1;z-index:1}
+.edition-6 .hero-slide[hidden]{display:none!important}
+.edition-6 .hero-slide img{width:100%;height:100%;object-fit:cover}
+.edition-6 .reel-controls{display:flex;align-items:center;justify-content:center;gap:9px;position:relative;z-index:4;flex-shrink:0}
+.edition-6 .reel-controls[hidden]{display:none}
+.edition-6 .reel-controls button{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:400 20px/1 system-ui}
+.edition-6 .reel-controls button:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.edition-6 .reel-position{font-size:10px;font-weight:700;letter-spacing:.12em;min-width:52px;text-align:center;white-space:nowrap}
+.edition-6 .atelier-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:52px}
+.edition-6 .atelier-meta .image-label{border-bottom:0;overflow-wrap:anywhere}
+.edition-6 .impact-visual>.reel-controls{position:absolute;right:0;bottom:-13px;transform:translateY(50%);background:var(--paper);padding-left:8px}
+.edition-6 .impact-visual:has(>.reel-controls){padding-bottom:56px}
+.edition-6 .impact-visual:has(>.reel-controls) .impact-label{bottom:26px}
+.edition-6 .depth-enabled .hero-media{--depth-y:0px}
+.edition-6 .depth-enabled .hero-media:not(.hero-reel)>img,.edition-6 .depth-enabled .hero-slide{translate:0 var(--depth-y)}
+.edition-6 .depth-enabled .hero-media:has(img.focus-contain)>img,.edition-6 .depth-enabled .hero-slide:has(img.focus-contain){translate:none}
+.edition-6 .depth-enabled .hero-media:not(.hero-reel)>img,.edition-6 .depth-enabled .hero-slide{scale:1.08}
+.edition-6 .depth-enabled .hero-media:has(img.focus-contain)>img,.edition-6 .depth-enabled .hero-slide:has(img.focus-contain){scale:none}
+.edition-6 .site-nav nav a{position:relative}
+.edition-6 .site-nav nav a:after{content:'';position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.edition-6 .site-nav nav a:hover:after,.edition-6 .site-nav nav a:focus-visible:after{transform:scaleX(1);transform-origin:left}
+@media(max-width:700px){.edition-6 .cinema-bottom{gap:7px}.edition-6 .cinema-bottom>span{display:none}.edition-6 .reel-controls{gap:5px}.edition-6 .reel-controls button{width:44px;height:44px}.edition-6 .reel-position{min-width:45px;font-size:10px}.edition-6 .impact-visual>.reel-controls{bottom:0;transform:none}.edition-6 .impact-visual:has(>.reel-controls) .impact-label{bottom:18px}.edition-6 .depth-enabled .hero-media:not(.hero-reel)>img,.edition-6 .depth-enabled .hero-slide{scale:none;translate:none}}
+@media(prefers-reduced-motion:reduce){.edition-6 .depth-enabled .hero-media:not(.hero-reel)>img,.edition-6 .depth-enabled .hero-slide{scale:none;translate:none}}
