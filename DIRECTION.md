@@ -6,3 +6,7 @@
 - Revisión de contraste de pares de paleta (WCAG 2.2 1.4.3), resolución de portada, descripciones, contenido y contacto. No equivale a Lighthouse, revisión humana, certificación WCAG o puntuación Awwwards.
 - Pruebas: npm run test:unit (requiere Node 22 y Python/Pillow; primero npm run build); Docker ejecuta compilación y pruebas. La suite e2e anterior debe adaptarse al nuevo panel por pestañas.
 - Hosting de prueba Render free: almacenamiento efímero; no cargar datos irremplazables.
+
+## v0.3.1
+- La vista previa interactiva se carga de inmediato y se recrea cuando cambia la identidad visual, el layout o el encuadre. Las miniaturas permanecen lazy.
+- El build comprueba con Chromium real la clase de paleta, CSS computado, encuadre, tipografía y anchos del editor y sitio. Chromium solo existe en la etapa de build; no en el contenedor de ejecución.

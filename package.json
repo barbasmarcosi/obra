@@ -1,6 +1,6 @@
 {
   "name": "obra-web",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/assets.cjs",
@@ -8,10 +8,12 @@
     "test": "python tests/e2e.py",
     "test:logo": "node --test tests/logo.test.cjs",
     "test:direction": "node --test tests/direction.test.cjs",
-    "test:unit": "node --test tests/*.test.cjs"
+    "test:unit": "node --test tests/*.test.cjs",
+    "test:browser": "node tests/browser-direction.cjs"
   },
   "devDependencies": {
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "playwright-core": "^1.51.0"
   },
   "engines": {
     "node": ">=22.13"
