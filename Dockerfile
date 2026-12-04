@@ -1,5 +1,5 @@
 FROM node:22-bookworm-slim AS runtime-base
-RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pil gosu ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pil gosu ca-certificates ffmpeg && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 FROM runtime-base AS build
 COPY package.json ./
@@ -8,7 +8,7 @@ COPY public ./public
 COPY src ./src
 COPY scripts ./scripts
 COPY tests/*.test.cjs tests/browser-direction.cjs tests/audit.cjs ./tests/
-COPY tsconfig.json server.cjs storage.cjs export.cjs admin.cjs optimize.py entrypoint.sh ./
+COPY tsconfig.json server.cjs storage.cjs video.cjs export.cjs admin.cjs optimize.py entrypoint.sh ./
 RUN python3 scripts/demo-images.py
 RUN npm run build && npm run test:unit
 RUN apt-get update && apt-get install -y --no-install-recommends chromium postgresql && rm -rf /var/lib/apt/lists/*
