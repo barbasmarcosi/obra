@@ -7,3 +7,5 @@
 .fields textarea{width:100%;min-height:86px;resize:vertical;font:inherit;box-sizing:border-box}
 
 .photo-review{display:grid;gap:7px;padding:10px;background:#edf3eb;border-radius:8px;font-size:12px}.photo-review button{min-height:44px}.photo-review small{line-height:1.4}
+
+.quality-warning p{margin:8px 0}.quality-full-warning{padding:8px 16px;background:#fff5d8;color:#4a3814;font-size:12px;line-height:1.4;flex-shrink:0}
