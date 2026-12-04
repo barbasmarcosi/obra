@@ -59,6 +59,15 @@ try:
         x=round(100*sx/weight_sum/31);y=round(100*sy/weight_sum/31)
         interest={'x':x,'y':y,'confidence':min(100,round(((x-50)**2+(y-50)**2)**.5*2.4))}
     visual['interest']=interest
+    colors={}; visible=0
+    for r,g,b,a in pixels:
+        if a<128: continue
+        visible+=1
+        if max(r,g,b)-min(r,g,b)<32 or max(r,g,b)<45: continue
+        k=(r//48,g//48,b//48); v=colors.setdefault(k,[0,0,0,0]);v[0]+=1;v[1]+=r;v[2]+=g;v[3]+=b
+    if colors:
+        best=max(colors.values(),key=lambda v:v[0])
+        if best[0]/visible>=.12: visual['dominant']='#'+''.join(format(int(x/best[0]+.5),'02x') for x in best[1:])
     print(json.dumps({'width':bg.width,'height':bg.height,'visual':visual}))
 except Exception:
     sys.exit(2)
