@@ -21,7 +21,7 @@ function renderStudio(s:Site,resolve:(p:{src:string})=>string,preview=false):str
  const blocks=visible.map((b,i)=>{
   const p=get(b.photo),id='section-'+esc(b.id),title=esc(b.title),t=esc(b.text);
   if(b.type==='hero'){
-   const clip=s.video&&!preview&&p?s.video:null;const slides=clip||experience==='signature'?(p?[p]:[]):v6?heroPhotos(s,p):p?[p]:[];const reel=slides.length>1;
+   const clip=s.video&&!preview&&p?s.video:null;const slides=clip?(p?[p]:[]):v6?heroPhotos(s,p):p?[p]:[];const reel=slides.length>1;
    const media='<div class="hero-media'+(reel?' hero-reel':'')+'">'+(reel?slides.map((img,j)=>'<div class="hero-slide'+(j===0?' is-current':'')+'"'+(j===0?'':' hidden aria-hidden="true"')+'>'+photo(img,j===0)+'</div>').join(''):photo(p,true))+(clip?'<video class="cover-video" data-video-src="'+esc(resolve(clip))+'" preload="none" muted playsinline loop aria-hidden="true"></video>':'')+'</div>';
    const reelControls=reel&&!preview?'<div class="reel-controls" hidden><button type="button" class="reel-prev" aria-label="Foto de portada anterior">←</button><span class="reel-position" aria-live="polite">01 / '+String(slides.length).padStart(2,'0')+'</span><button type="button" class="reel-next" aria-label="Foto de portada siguiente">→</button></div>':'';
    const depth=!clip&&v6&&motion==='cinematic'&&!preview&&(!v9||sectionEffect(b)!=='off')?' depth-enabled':'';
