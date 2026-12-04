@@ -16,3 +16,28 @@
 .edition-10.studio.identity-editorial .section-head{padding-bottom:16px;border-bottom:1px solid var(--line)}
 .edition-10.studio.identity-editorial .photo-plus{border-radius:0}
 @media(max-width:700px){.edition-10.studio.identity-organic{--identity-radius:12px}.edition-10.studio .photo-grid:not(.gallery-mode-strip .photo-grid){column-gap:12px}}
+
+/* Signature: a complete, asymmetric editorial composition. No scroll hijacking. */
+.edition-10.studio .exp-signature{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);min-height:0;padding:0;background:var(--paper);color:var(--ink);margin:0;isolation:isolate;gap:0;border:0}
+.edition-10.studio .exp-signature:after{display:none}
+.edition-10.studio .signature-copy{padding:clamp(25px,4vw,64px) clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:space-between;min-width:0;gap:clamp(28px,5vw,80px);border-right:1px solid var(--line)}
+.edition-10.studio .signature-top,.edition-10.studio .signature-bottom,.edition-10.studio .signature-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:650}
+.edition-10.studio .signature-top{border-bottom:1px solid var(--line);padding-bottom:18px}
+.edition-10.studio .signature-top .eyebrow{margin:0}
+.edition-10.studio .signature-top .eyebrow i{background:var(--action)}
+.edition-10.studio .exp-signature .hero-copy{width:100%;padding:0;margin:0;min-width:0;max-width:none}
+.edition-10.studio .exp-signature h1{font-size:clamp(3.1rem,6.6vw,8.8rem);line-height:.93;letter-spacing:-.075em;max-width:12ch;overflow-wrap:anywhere}
+.edition-10.studio.identity-organic .exp-signature h1,.edition-10.studio.identity-editorial .exp-signature h1{font-weight:480}
+.edition-10.studio .exp-signature .hero-copy p{max-width:38ch;margin:24px 0}
+.edition-10.studio .exp-signature .site-cta{background:var(--action);color:white}
+.edition-10.studio .signature-bottom{padding-top:18px;border-top:1px solid var(--line)}
+.edition-10.studio .signature-bottom .studio-scroll{color:var(--ink)}
+.edition-10.studio .signature-visual{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;padding:clamp(16px,3vw,40px);gap:12px}
+.edition-10.studio .signature-image{position:relative;min-height:clamp(480px,67vw,820px);overflow:hidden;background:var(--dark);border-radius:var(--identity-radius,0)}
+.edition-10.studio .exp-signature .hero-media{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0}
+.edition-10.studio .signature-caption{border-bottom:1px solid var(--line);padding:4px 0 12px;overflow-wrap:anywhere}
+.edition-10.studio.experience-signature .section-head{border-bottom:1px solid var(--line);padding-bottom:20px}
+.edition-10.studio.experience-signature .gallery-mode-chapters .photo-grid figure{gap:clamp(20px,5vw,80px)}
+.edition-10.studio.experience-signature .gallery-mode-chapters .photo-index{font-size:clamp(42px,8vw,112px)}
+.edition-10.studio.experience-signature .gallery-mode-chapters figcaption{border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:700px){.edition-10.studio .exp-signature{grid-template-columns:minmax(0,1fr)}.edition-10.studio .signature-copy{padding:24px var(--gutter);border-right:0;gap:25px}.edition-10.studio .signature-top{padding-bottom:12px}.edition-10.studio .exp-signature h1{font-size:clamp(3rem,12vw,5.2rem)}.edition-10.studio .exp-signature .hero-copy p{margin:16px 0}.edition-10.studio .signature-visual{padding:0 var(--gutter) 24px}.edition-10.studio .signature-image{min-height:clamp(300px,85vw,500px)}.edition-10.studio .signature-bottom{padding-top:12px}.edition-10.studio.experience-signature .gallery-mode-chapters .photo-index{font-size:36px}}

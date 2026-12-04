@@ -11,3 +11,10 @@ fs.rmSync('public/vendor/gsap.min.js',{force:true});
 
 // Shared classic-script renderer: append into the CommonJS schema module too.
 fs.appendFileSync('public/build/schema.js','\n'+fs.readFileSync('public/build/studio.js','utf8'));
+
+// One render-blocking request for Studio 10+; preserve cascade order.
+// Inline only font declarations, never font binaries. Relative archive paths are rewritten on export.
+const files=['site.css','site-v2.css','site-v3.css','studio.css','studio-5.css','studio-6.css','studio-7.css','studio-8.css','studio-9.css','studio-10.css'];
+const css=files.map(name=>fs.readFileSync(path.join('public',name),'utf8').replace(/@import url\(['"]?\/fonts\/([a-z-]+)\/index\.css['"]?\);/g,(_,font)=>fs.readFileSync(path.join('public/fonts',font,'index.css'),'utf8').replace(/url\(['"]?\.\/files\/([^)'"]+)['"]?\)/g,(_,file)=>"url('/fonts/"+font+"/files/"+file+"')"))).join('\n');
+if(/@import/.test(css))throw Error('Unexpected Studio CSS import');
+fs.writeFileSync('public/studio-100.css',css);
