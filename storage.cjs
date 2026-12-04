@@ -7,6 +7,8 @@ const schema=[
 'CREATE TABLE IF NOT EXISTS events(name TEXT,day TEXT,session TEXT,layout TEXT)',
 'CREATE TABLE IF NOT EXISTS activations(ref TEXT PRIMARY KEY,site TEXT NOT NULL REFERENCES sites(id),at BIGINT NOT NULL)',
 'CREATE TABLE IF NOT EXISTS media_bytes(id TEXT NOT NULL REFERENCES media(id),width INTEGER NOT NULL,data BYTEA NOT NULL,PRIMARY KEY(id,width))',
+'CREATE TABLE IF NOT EXISTS site_views(site TEXT NOT NULL REFERENCES sites(id),view_id TEXT NOT NULL,day TEXT NOT NULL,contact INTEGER NOT NULL DEFAULT 0,channel TEXT NOT NULL,PRIMARY KEY(site,view_id))',
+'CREATE INDEX IF NOT EXISTS obra_site_views_day ON site_views(site,day)',
 'CREATE INDEX IF NOT EXISTS obra_sites_owner ON sites(owner)',
 'CREATE INDEX IF NOT EXISTS obra_media_owner ON media(owner)',
 'CREATE INDEX IF NOT EXISTS obra_sessions_owner ON sessions(owner)'
