@@ -41,3 +41,12 @@
 .edition-10.studio.experience-signature .gallery-mode-chapters .photo-index{font-size:clamp(42px,8vw,112px)}
 .edition-10.studio.experience-signature .gallery-mode-chapters figcaption{border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:700px){.edition-10.studio .exp-signature{grid-template-columns:minmax(0,1fr)}.edition-10.studio .signature-copy{padding:24px var(--gutter);border-right:0;gap:25px}.edition-10.studio .signature-top{padding-bottom:12px}.edition-10.studio .exp-signature h1{font-size:clamp(3rem,12vw,5.2rem)}.edition-10.studio .exp-signature .hero-copy p{margin:16px 0}.edition-10.studio .signature-visual{padding:0 var(--gutter) 24px}.edition-10.studio .signature-image{min-height:clamp(300px,85vw,500px)}.edition-10.studio .signature-bottom{padding-top:12px}.edition-10.studio.experience-signature .gallery-mode-chapters .photo-index{font-size:36px}}
+
+/* Photo-led Signature: use the actual aspect family rather than a fixed portrait crop. */
+.edition-10.studio .exp-signature.adaptive-cover-wide{grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);align-items:stretch}
+.edition-10.studio .exp-signature.adaptive-cover-wide .signature-visual{align-content:center;grid-template-rows:auto auto}
+.edition-10.studio .exp-signature.adaptive-cover-wide .signature-image{min-height:0;aspect-ratio:16/10}
+.edition-10.studio .exp-signature.adaptive-cover-tall .signature-image{min-height:0;aspect-ratio:3/4}
+.edition-10.studio .exp-signature.adaptive-cover-square .signature-image{min-height:0;aspect-ratio:1}
+@media(min-width:701px){.edition-10.studio .exp-signature.adaptive-cover-tall .signature-visual{grid-template-rows:auto auto;align-content:center}.edition-10.studio .exp-signature.adaptive-cover-tall .signature-image{max-height:820px}.edition-10.studio .exp-signature.adaptive-cover-square .signature-visual{grid-template-rows:auto auto;align-content:center}}
+@media(max-width:700px){.edition-10.studio .exp-signature:is(.adaptive-cover-wide,.adaptive-cover-tall,.adaptive-cover-square){grid-template-columns:minmax(0,1fr)}.edition-10.studio .exp-signature.adaptive-cover-wide .signature-image{aspect-ratio:4/3}.edition-10.studio .exp-signature.adaptive-cover-tall .signature-image{max-height:600px}.edition-10.studio .exp-signature .signature-copy{gap:20px}.edition-10.studio .exp-signature .signature-bottom{font-size:11px}}

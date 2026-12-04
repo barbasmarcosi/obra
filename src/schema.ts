@@ -8,7 +8,7 @@ type Experience='classic'|'poster'|'diptych'|'frame'|'signature';
 type Mood='inherit'|'light'|'dark'|'accent';
 type SectionMotion='inherit'|'rise'|'fade'|'off';
 type Identity='auto'|'precision'|'organic'|'editorial';
-type Art={identity?:Identity;palette:'auto'|Palette;type:'auto'|'sans'|'serif';studio?:boolean;edition?:5|6|7|8|9|10;experience?:Experience;brandColor?:string;nav?:'auto'|'inline'|'center'|'rail';services?:'auto'|'story'|'index'|'canvas';hero?:'auto'|'still'|'reel';gallery?:'auto'|'mosaic'|'sequence'|'strip'|'chapters';motion?:'cinematic'|'subtle'|'off'};
+type Art={adaptive?:boolean;identity?:Identity;palette:'auto'|Palette;type:'auto'|'sans'|'serif';studio?:boolean;edition?:5|6|7|8|9|10;experience?:Experience;brandColor?:string;nav?:'auto'|'inline'|'center'|'rail';services?:'auto'|'story'|'index'|'canvas';hero?:'auto'|'still'|'reel';gallery?:'auto'|'mosaic'|'sequence'|'strip'|'chapters';motion?:'cinematic'|'subtle'|'off'};
 type Photo = {visual?:Visual;focus?:Focus;id:string;src:string;width:number;height:number;kind:'trabajo'|'detalle'|'espacio';alt:string};
 type Block = {mood?:Mood;effect?:SectionMotion;id:string;type:'hero'|'gallery'|'services'|'contact'|'compare';title:string;text:string;hidden:boolean;pinned:boolean;photo?:string;pair?:[string,string]};
 type Logo = {visual?:Visual;src:string;width:number;height:number};
@@ -57,7 +57,7 @@ function galleryStyle(s:Site):'mosaic'|'sequence'|'strip'|'chapters'{const choic
 
 function heroStyle(s:Site):'still'|'reel'{if(s.photos.length<2)return 'still';const v=s.art?.hero;if(v==='still'||v==='reel')return v;return s.layout==='editorial'&&s.photos.filter(p=>p.width/p.height>=1.15).length>=2?'reel':'still'}
 function heroPhotos(s:Site,p?:Photo):Photo[]{if(!p)return [];if(heroStyle(s)!=='reel')return [p];const target=s.layout==='service'?1:1.6;const others=s.photos.filter(x=>x.id!==p.id).sort((a,b)=>{const fit=(x:Photo)=>Math.min(x.width/x.height/target,target/(x.width/x.height))*4+Math.min(2,Math.max(x.width,x.height)/800)+(x.kind==='trabajo'?1:0);return fit(b)-fit(a)});return [p,...others.slice(0,2)]}
-type Inspiration={site:Site;name:string;reason:string};
+type Inspiration={site:Site;name:string;reason:string;assessment?:ReturnType<typeof assessComposition>};
 const signature=(s:Site)=>[s.layout,galleryStyle(s),heroStyle(s),navStyle(s),serviceStyle(s),experienceStyle(s)].join('/');
 function inspirations(s:Site):Inspiration[]{const base={...(s.art||defaultArt()),studio:true,edition:10 as const};const preferred=galleryStyle({...s,art:{...base,gallery:'auto'}});const order=recommendLayout(s).map(x=>x.layout);const galleryModes=['mosaic','sequence','strip'] as const;const heroModes=s.photos.length>1?['still','reel'] as const:['still'] as const;const candidates:{site:Site;name:string;reason:string;score:number}[]=[];
 for(const layout of order)for(const gallery of galleryModes)for(const hero of heroModes)for(const nav of ['inline','center','rail'] as const)for(const services of ['story','index','canvas'] as const){if(s.photos.length===1&&gallery!=='mosaic')continue;const site=switchDesign({...s,art:{...base,hero,gallery,nav,services}},layout);const galleryName={mosaic:'Mosaico',sequence:'Relato visual',strip:'Carrusel'}[gallery];const heroName=hero==='reel'?'Portada en secuencia':'Portada protagonista';const name=({editorial:'Cinema',gallery:'Atelier',service:'Impact'}[layout])+' / '+galleryName+(hero==='reel'?' / Secuencia':'')+' / '+({story:'Historia',index:'Índice',canvas:'Lienzo'}[services])+' / '+({inline:'Directa',center:'Centrada',rail:'Fija'}[nav]);const score=(3-order.indexOf(layout))*4+(gallery===preferred?4:0)+(hero===heroStyle({...site,art:{...site.art!,hero:'auto'}})?3:0)+(gallery==='sequence'&&s.photos.length>=4?2:0)+(gallery==='strip'&&s.photos.length===2?1:0)+(nav===navStyle({...s,art:{...base,nav:'auto'}})?2:0)+(services===serviceStyle({...s,art:{...base,services:'auto'}})?3:0);candidates.push({site,name,score,reason:heroName+' · '+galleryName+' · '+({story:'Servicios con relato',index:'Servicios enumerados',canvas:'Servicios de gran formato'}[services])+'. Conserva tu identidad y los bloques fijados.'})}
@@ -67,6 +67,29 @@ function experienceStyle(s:Site):Experience{const v=s.art?.experience;return (s.
 function experienceDesign(s:Site,style:Experience):Site{const a=s.art||defaultArt();return {...s,art:{...a,studio:true,edition:10,experience:style}}}
 function sectionMood(b:Block):Mood{return b.type==='hero'?'inherit':b.mood&&['light','dark','accent'].includes(b.mood)?b.mood:'inherit'}
 function sectionEffect(b:Block):SectionMotion{return b.effect&&['rise','fade','off'].includes(b.effect)?b.effect:'inherit'}
+// Transparent geometric heuristics, not a prediction of aesthetic preference.
+function coverTarget(style:Experience,layout:Layout,p?:Photo):number{
+ if(style==='signature'&&p)return Math.max(.67,Math.min(1.75,p.width/p.height));
+ if(style==='diptych')return .82;
+ if(style==='frame')return 1.25;
+ if(style==='poster')return 1.75;
+ return layout==='service'?.95:layout==='gallery'?1.5:1.6;
+}
+function photoSuitability(p:Photo,style:Experience,layout:Layout){const aspect=p.width/Math.max(1,p.height),target=coverTarget(style,layout,p),retention=p.focus==='contain'?1:Math.min(aspect/target,target/aspect);
+ const resolution=Math.min(1,Math.max(p.width,p.height)/1200),subject=p.kind==='trabajo'?1:p.kind==='espacio'?.75:.45;
+ const exposure=p.visual?Math.max(0,1-Math.max(0,18-p.visual.light,p.visual.light-88)/35):.85;
+ return {retention,score:.48*retention+.27*resolution+.17*subject+.08*exposure};
+}
+function adaptCover(s:Site):Site{const style=experienceStyle(s);const ranked=[...s.photos].sort((a,b)=>photoSuitability(b,style,s.layout).score-photoSuitability(a,style,s.layout).score);return {...s,blocks:s.blocks.map(b=>b.type==='hero'&&!b.pinned&&ranked[0]?{...b,photo:ranked[0].id}:b)}}
+function assessComposition(s:Site){const hero=s.blocks.find(b=>b.type==='hero'&&!b.hidden),p=s.photos.find(x=>x.id===hero?.photo)||s.photos[0];if(!p)return {fit:0,resolution:'Sin foto',notes:['Subí una fotografía de tu trabajo.'],adjustment:-2};
+ const m=photoSuitability(p,experienceStyle(s),s.layout),fit=Math.round(m.retention*100),adequate=Math.max(p.width,p.height)>=1200,notes:string[]=[];
+ if(hero?.pinned)notes.push('Portada fijada: se conserva.');
+ notes.push(fit>=80?'Buen encaje geométrico de la foto de portada.':fit>=55?'La portada requiere un recorte moderado.':'Recorte amplio: probá otro diseño o encuadre.');
+ notes.push(adequate?'Resolución adecuada para una portada amplia.':'Resolución limitada para pantallas grandes.');
+ if(hero&&hero.title.length>65)notes.push('Titular largo: revisá la lectura en móvil.');
+ if(p.visual&&(p.visual.light<18||p.visual.light>88))notes.push('Exposición extrema: revisá los detalles de la imagen.');
+ return {fit,resolution:adequate?'Adecuada':'Limitada',notes,adjustment:(m.score-.75)*2};
+}
 function curatedProposals(s:Site):Inspiration[]{const profile=identityProfile(s),wide=s.photos.filter(p=>p.width/p.height>=1.25).length,n=s.photos.length,preferred=recommendLayout(s)[0].layout;
 const candidates:{style:Experience;layout:Layout;gallery:NonNullable<Art['gallery']>;hero:NonNullable<Art['hero']>;name:string;reason:string;score:number}[]=[
 {style:'classic',layout:preferred,gallery:'auto',hero:'auto',name:'Studio / Equilibrio',reason:'Una estructura equilibrada para el objetivo comercial y las fotos disponibles.',score:5},
@@ -74,7 +97,7 @@ const candidates:{style:Experience;layout:Layout;gallery:NonNullable<Art['galler
 {style:'diptych',layout:'gallery',gallery:n>2?'strip':'auto',hero:'still',name:'Diptych / Materia y detalle',reason:'Una fotografía principal y una secundaria, con ritmo asimétrico.',score:2+(n>1?4:0)+(profile.key==='organic'?4:0)},
 {style:'frame',layout:'gallery',gallery:n>2?'chapters':'auto',hero:'still',name:'Frame / Relato visual',reason:'Una imagen enmarcada y una narrativa que se descubre al recorrer la página.',score:4+(n>2?2:0)+(profile.key==='editorial'?4:0)},
 {style:'signature',layout:'service',gallery:n>1?'chapters':'auto',hero:'still',name:'Signature / Diseño de autor',reason:'Una portada de doble lectura, fotografía protagonista y una narrativa de portfolio con ritmo propio.',score:6+(wide>0?2:0)+(profile.key==='precision'?2:0)}
-];return candidates.filter(c=>c.style!=='diptych'||n>1).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).map(c=>{const site=switchDesign({...s,art:{...(s.art||defaultArt()),studio:true,edition:10,experience:c.style,hero:c.hero,gallery:c.gallery}},c.layout);return {site,name:c.name,reason:c.reason+' '+profile.reason}})}
+];return candidates.filter(c=>c.style!=='diptych'||n>1).map(c=>{const site=adaptCover(switchDesign({...s,art:{...(s.art||defaultArt()),studio:true,edition:10,adaptive:true,experience:c.style,hero:c.hero,gallery:c.gallery}},c.layout));const assessment=assessComposition(site);return {site,name:c.name,reason:c.reason+' '+profile.reason,assessment,rank:c.score+assessment.adjustment}}).sort((a,b)=>b.rank-a.rank||a.name.localeCompare(b.name)).map(({rank,...p})=>p)}
 function nextInspiration(s:Site):Inspiration{if(s.art?.edition===10){const deck=curatedProposals(s),i=deck.findIndex(x=>signature(x.site)===signature(s));const available=deck.filter(x=>signature(x.site)!==signature(s));return i<0?available[0]||deck[0]:deck[(i+1)%deck.length]}const deck=inspirations(s),i=deck.findIndex(x=>signature(x.site)===signature(s));return deck[(i+1)%deck.length]}
-const Kit={initial,complete,switchDesign,renderSite,contactHref,layouts,labels,cta,uid,palettes,analyzePixels,contrast,direction,recommendLayout,auditSite,demoSite,demoCatalog,galleryStyle,heroStyle,heroPhotos,inspirations,nextInspiration,signature,interestPoint,photoFocus,navStyle,serviceStyle,validBrandColor,brandPalette,brandCSS,effectivePalette,imageVariants,copyIdeas,experienceStyle,experienceDesign,experienceNames,sectionMood,sectionEffect,dominantColor,brandSource,identityNames,identityProfile,curatedProposals};
+const Kit={initial,complete,switchDesign,renderSite,contactHref,layouts,labels,cta,uid,palettes,analyzePixels,contrast,direction,recommendLayout,auditSite,demoSite,demoCatalog,galleryStyle,heroStyle,heroPhotos,inspirations,nextInspiration,signature,interestPoint,photoFocus,navStyle,serviceStyle,validBrandColor,brandPalette,brandCSS,effectivePalette,imageVariants,copyIdeas,experienceStyle,experienceDesign,experienceNames,sectionMood,sectionEffect,dominantColor,brandSource,identityNames,identityProfile,curatedProposals,coverTarget,photoSuitability,adaptCover,assessComposition};
 if(typeof module!=='undefined')module.exports=Kit;
