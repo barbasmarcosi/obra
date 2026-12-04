@@ -1,0 +1,255 @@
+[
+  {
+    "key": "barberia",
+    "name": "La 27 Barbería",
+    "trade": "Peluquería y barbería",
+    "title": "Cortes y barba, a tu manera",
+    "description": "Cortes clásicos y modernos. Atención con turno.",
+    "services": "Corte de cabello\nArreglo de barba\nCorte y barba",
+    "goal": "reservar",
+    "photos": [
+      {
+        "id": 7518731,
+        "source": "https://www.pexels.com/photo/a-barber-cutting-a-client-s-hair-7518731/",
+        "kind": "trabajo",
+        "degrade": ""
+      },
+      {
+        "id": 10775073,
+        "source": "https://www.pexels.com/photo/hair-clips-and-barber-scissors-on-a-towel-10775073/",
+        "kind": "detalle",
+        "degrade": "small"
+      },
+      {
+        "id": 5568409,
+        "source": "https://www.pexels.com/photo/a-barber-cutting-the-hair-of-the-client-5568409/",
+        "kind": "trabajo",
+        "degrade": ""
+      }
+    ]
+  },
+  {
+    "key": "pasteleria",
+    "name": "Las tortas de Inés",
+    "trade": "Pastelería",
+    "title": "Tortas caseras por encargo",
+    "description": "Hago tortas y tartas para cumpleaños y reuniones. Consultá con anticipación.",
+    "services": "Tortas de cumpleaños\nTartas\nPedidos especiales",
+    "goal": "consultas",
+    "photos": [
+      {
+        "id": 29721420,
+        "source": "https://www.pexels.com/photo/making-a-creamy-cake-delightfully-at-home-29721420/",
+        "kind": "espacio",
+        "degrade": ""
+      },
+      {
+        "id": 37043950,
+        "source": "https://www.pexels.com/photo/delicious-freshly-baked-homemade-cake-37043950/",
+        "kind": "trabajo",
+        "degrade": ""
+      },
+      {
+        "id": 6629315,
+        "source": "https://www.pexels.com/photo/baking-in-home-6629315/",
+        "kind": "detalle",
+        "degrade": "dark"
+      }
+    ]
+  },
+  {
+    "key": "mecanica",
+    "name": "Taller El Cruce",
+    "trade": "Taller mecánico",
+    "title": "Mecánica general y diagnóstico",
+    "description": "Revisamos tu vehículo y te explicamos qué necesita antes de reparar.",
+    "services": "Diagnóstico\nMantenimiento\nReparaciones mecánicas",
+    "goal": "presupuesto",
+    "photos": [
+      {
+        "id": 8985664,
+        "source": "https://www.pexels.com/photo/a-technician-repairing-a-motor-part-8985664/",
+        "kind": "detalle",
+        "degrade": ""
+      },
+      {
+        "id": 29284922,
+        "source": "https://www.pexels.com/photo/mechanic-repairs-classic-car-in-garage-29284922/",
+        "kind": "trabajo",
+        "degrade": "dark"
+      },
+      {
+        "id": 8985455,
+        "source": "https://www.pexels.com/photo/a-mechanic-repairing-a-car-8985455/",
+        "kind": "espacio",
+        "degrade": ""
+      }
+    ]
+  },
+  {
+    "key": "cafe",
+    "name": "Café de Paso",
+    "trade": "Gastronomía",
+    "title": "Un café y algo rico",
+    "description": "Desayunos, meriendas y almuerzos simples. Consultá por nuestras opciones.",
+    "services": "Café\nDesayunos y meriendas\nAlmuerzos",
+    "goal": "consultas",
+    "photos": [
+      {
+        "id": 28056769,
+        "source": "https://www.pexels.com/photo/a-table-with-a-plate-of-food-and-coffee-28056769/",
+        "kind": "trabajo",
+        "degrade": ""
+      },
+      {
+        "id": 15476691,
+        "source": "https://www.pexels.com/photo/coffee-espresso-coffee-shop-barista-15476691/",
+        "kind": "espacio",
+        "degrade": ""
+      },
+      {
+        "id": 14609057,
+        "source": "https://www.pexels.com/photo/close-up-of-person-holding-a-plate-with-food-in-a-cafe-14609057/",
+        "kind": "trabajo",
+        "degrade": "small"
+      }
+    ]
+  },
+  {
+    "key": "jardin",
+    "name": "Verde Patio",
+    "trade": "Jardinería y paisajismo",
+    "title": "Tu jardín, cuidado todo el año",
+    "description": "Mantenimiento de espacios verdes, poda y renovación de patios.",
+    "services": "Mantenimiento\nPoda\nPlantación",
+    "goal": "presupuesto",
+    "photos": [
+      {
+        "id": 7283,
+        "source": "https://www.pexels.com/photo/assorted-plants-with-trees-photography-7283/",
+        "kind": "trabajo",
+        "degrade": ""
+      },
+      {
+        "id": 6913413,
+        "source": "https://www.pexels.com/photo/woman-with-gardening-tool-preparing-soil-for-plant-6913413/",
+        "kind": "detalle",
+        "degrade": ""
+      },
+      {
+        "id": 7658820,
+        "source": "https://www.pexels.com/photo/man-cutting-a-leaf-with-a-pruning-shears-7658820/",
+        "kind": "trabajo",
+        "degrade": "small"
+      }
+    ]
+  },
+  {
+    "key": "unas",
+    "name": "Lima Estudio",
+    "trade": "Estética y belleza",
+    "title": "Manicura y cuidado de uñas",
+    "description": "Turnos para manicura y esmaltado. Elegí tu estilo.",
+    "services": "Manicura\nEsmaltado",
+    "goal": "reservar",
+    "photos": [
+      {
+        "id": 34930141,
+        "source": "https://www.pexels.com/photo/professional-nail-manicure-in-beauty-salon-34930141/",
+        "kind": "trabajo",
+        "degrade": ""
+      },
+      {
+        "id": 18112334,
+        "source": "https://www.pexels.com/photo/woman-doing-her-nails-at-the-beauty-salon-18112334/",
+        "kind": "trabajo",
+        "degrade": "small"
+      }
+    ]
+  },
+  {
+    "key": "costura",
+    "name": "Arreglos y Costuras María",
+    "trade": "Otro",
+    "title": "Arreglos de ropa y confección",
+    "description": "Ajustes, dobladillos y reparación de prendas de todos los días.",
+    "services": "Dobladillos\nCambio de cierres\nAjustes de prendas",
+    "goal": "presupuesto",
+    "photos": [
+      {
+        "id": 13549873,
+        "source": "https://www.pexels.com/photo/a-man-sitting-at-the-sewing-machine-13549873/",
+        "kind": "espacio",
+        "degrade": ""
+      },
+      {
+        "id": 6461254,
+        "source": "https://www.pexels.com/photo/sewing-machine-on-the-table-6461254/",
+        "kind": "detalle",
+        "degrade": "dark"
+      },
+      {
+        "id": 7147647,
+        "source": "https://www.pexels.com/photo/crop-anonymous-woman-using-sewing-machine-in-workshop-7147647/",
+        "kind": "trabajo",
+        "degrade": ""
+      }
+    ]
+  },
+  {
+    "key": "software",
+    "name": "Nodo Sistemas",
+    "trade": "Tecnología y software",
+    "title": "Software para tu negocio",
+    "description": "Desarrollo de sistemas e integración de herramientas.",
+    "services": "Desarrollo web\nIntegración\nAutomatización",
+    "goal": "presupuesto",
+    "photos": []
+  },
+  {
+    "key": "mezcla",
+    "name": "Cortes al Paso",
+    "trade": "Peluquería y barbería",
+    "title": "Corte de cabello con turno",
+    "description": "Cortes para todos los días. Escribinos para consultar disponibilidad.",
+    "services": "Corte\nBarba",
+    "goal": "reservar",
+    "photos": [
+      {
+        "id": 8374257,
+        "source": "https://www.pexels.com/photo/a-person-holding-a-smartphone-and-a-pen-8374257/",
+        "kind": "pendiente",
+        "degrade": ""
+      },
+      {
+        "id": 12464847,
+        "source": "https://www.pexels.com/photo/a-person-having-a-haircut-12464847/",
+        "kind": "trabajo",
+        "degrade": "small"
+      },
+      {
+        "id": 28056715,
+        "source": "https://www.pexels.com/photo/a-table-with-a-cup-of-coffee-and-a-plate-of-food-28056715/",
+        "kind": "grafica",
+        "degrade": ""
+      }
+    ]
+  },
+  {
+    "key": "una-foto",
+    "name": "Dulce de Casa",
+    "trade": "Pastelería",
+    "title": "Tortas y pedidos caseros",
+    "description": "Preparaciones por encargo.",
+    "services": "Tortas\nPedidos",
+    "goal": "consultas",
+    "photos": [
+      {
+        "id": 7525189,
+        "source": "https://www.pexels.com/photo/anonymous-lady-cutting-yummy-berry-cake-in-kitchen-7525189/",
+        "kind": "trabajo",
+        "degrade": "small"
+      }
+    ]
+  }
+]
