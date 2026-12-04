@@ -30,3 +30,10 @@
 .edition-7 img.focus-smart-right-bottom{object-position:80% 80%}
 .edition-7.studio .photo-open img.focus-contain,.edition-7.studio .service-image img.focus-contain,.edition-7.studio .impact-detail img.focus-contain{object-fit:contain}
 @media(max-width:700px){.edition-7.studio .site-nav{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:5px}.edition-7.studio .site-nav nav{display:flex;grid-column:1/-1;grid-row:2;justify-content:space-between;gap:8px;overflow-x:auto;width:100%;padding:0}.edition-7.studio .site-nav nav a{font-size:11px;min-height:44px;white-space:nowrap}.edition-7.studio.nav-center .site-nav{grid-template-columns:minmax(0,1fr) auto;justify-items:stretch;padding-block:12px 5px}.edition-7.nav-center .site-nav .site-brand{grid-column:1;grid-row:1}.edition-7.nav-center .site-nav .nav-contact{grid-column:2;grid-row:1}.edition-7.nav-center .site-nav nav{justify-content:space-between;border:0}.edition-7.studio .service-index{grid-template-columns:1fr;gap:25px}.edition-7 .service-line{padding:18px 0}.edition-7 .service-canvas-copy{padding:24px}.edition-7 .service-canvas .service-image{aspect-ratio:4/3}.edition-7 [id^="section-"]{scroll-margin-top:128px}}
+
+/* Keep decorative captions legible and reserve layout before the reel JS initializes. */
+.edition-7 .photo-index,.edition-7 .section-note,.edition-7 .eyebrow,.edition-7 .demo-credits{opacity:1}
+.edition-7 .rail-toolbar button:disabled{opacity:1;color:inherit;border-style:dashed;cursor:default}
+.edition-7 .reel-controls[hidden]{display:flex;visibility:hidden}
+.edition-7 .site-nav .site-brand strong{min-width:0}
+.edition-7.studio .cinema .hero-copy{min-height:0}
