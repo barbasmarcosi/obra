@@ -43,6 +43,13 @@ try:
     confidence=round(100*bins[winner]/n) if n else 0
     visual={'tone':winner if confidence>=8 else 'neutral','confidence':confidence,'light':round(total/n/255*100) if n else 50,'detail':min(100,round(delta/n/255*200)) if n else 0}
     pixels=list(sample.getdata())
+    flat=sum(1 for r,g,b,a in pixels if a<128 or min(r,g,b)>230 or max(r,g,b)<25)
+    graphic_bins={}
+    for r,g,b,a in pixels:
+        if a<128: continue
+        k=(r//32,g//32,b//32)
+        if k not in ((7,7,7),(0,0,0)): graphic_bins[k]=graphic_bins.get(k,0)+1
+    visual['graphic']=flat/len(pixels)>=.42 and (flat+sum(sorted(graphic_bins.values(),reverse=True)[:3]))/len(pixels)>=.82
     def lum(x,y):
         r,g,b,a=pixels[y*32+x]
         return .2126*r+.7152*g+.0722*b

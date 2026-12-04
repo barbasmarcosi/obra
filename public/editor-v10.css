@@ -3,3 +3,5 @@
 @media(max-width:760px){.proposal-grid{grid-template-columns:1fr}.proposal-heading{display:grid}.proposal-window{height:190px}.proposal-window iframe{transform:scale(.34)}}
 
 .proposal-assessment{display:grid;gap:5px;padding:9px 10px;border-left:2px solid #789886;background:#f2f5ef;font-size:12px;line-height:1.45;color:#263b2c}.proposal-assessment small{color:#526358;font-size:11px}
+
+.fields textarea{width:100%;min-height:86px;resize:vertical;font:inherit;box-sizing:border-box}
