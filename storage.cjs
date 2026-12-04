@@ -9,6 +9,8 @@ const schema=[
 'CREATE TABLE IF NOT EXISTS media_bytes(id TEXT NOT NULL REFERENCES media(id),width INTEGER NOT NULL,data BYTEA NOT NULL,PRIMARY KEY(id,width))',
 'CREATE TABLE IF NOT EXISTS site_views(site TEXT NOT NULL REFERENCES sites(id),view_id TEXT NOT NULL,day TEXT NOT NULL,contact INTEGER NOT NULL DEFAULT 0,channel TEXT NOT NULL,PRIMARY KEY(site,view_id))',
 'CREATE TABLE IF NOT EXISTS cover_videos(id TEXT PRIMARY KEY,owner TEXT NOT NULL REFERENCES users(id),width INTEGER NOT NULL,height INTEGER NOT NULL,duration REAL NOT NULL,data BYTEA NOT NULL)',
+'CREATE TABLE IF NOT EXISTS billing_orders(id TEXT PRIMARY KEY,site TEXT NOT NULL REFERENCES sites(id),owner TEXT NOT NULL REFERENCES users(id),mode TEXT NOT NULL,amount BIGINT NOT NULL,created BIGINT NOT NULL,provider_id TEXT UNIQUE,checkout_url TEXT,status TEXT NOT NULL,applied BIGINT,review INTEGER NOT NULL DEFAULT 0)',
+'CREATE INDEX IF NOT EXISTS obra_billing_site ON billing_orders(site,created)',
 'CREATE INDEX IF NOT EXISTS obra_cover_video_owner ON cover_videos(owner)',
 'CREATE INDEX IF NOT EXISTS obra_site_views_day ON site_views(site,day)',
 'CREATE INDEX IF NOT EXISTS obra_sites_owner ON sites(owner)',

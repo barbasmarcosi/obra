@@ -8,12 +8,12 @@ COPY public ./public
 COPY src ./src
 COPY scripts ./scripts
 COPY tests/*.test.cjs tests/browser-direction.cjs tests/audit.cjs ./tests/
-COPY tsconfig.json server.cjs storage.cjs video.cjs export.cjs admin.cjs optimize.py entrypoint.sh ./
+COPY tsconfig.json server.cjs storage.cjs video.cjs billing.cjs export.cjs admin.cjs optimize.py entrypoint.sh ./
 RUN python3 scripts/demo-images.py
 RUN npm run build && npm run test:unit
 RUN apt-get update && apt-get install -y --no-install-recommends chromium postgresql && rm -rf /var/lib/apt/lists/*
 RUN npm run test:browser && npm run test:audit
-RUN pg_ctlcluster 15 main start && runuser -u postgres -- psql -v ON_ERROR_STOP=1 -c "CREATE ROLE obra_test LOGIN PASSWORD 'local_test_only'" && runuser -u postgres -- createdb -O obra_test obra_test && TEST_POSTGRES_URL=postgresql://obra_test:local_test_only@127.0.0.1:5432/obra_test node --test tests/persistence.test.cjs && pg_ctlcluster 15 main stop
+RUN pg_ctlcluster 15 main start && runuser -u postgres -- psql -v ON_ERROR_STOP=1 -c "CREATE ROLE obra_test LOGIN PASSWORD 'local_test_only'" && runuser -u postgres -- createdb -O obra_test obra_test && TEST_POSTGRES_URL=postgresql://obra_test:local_test_only@127.0.0.1:5432/obra_test node --test tests/persistence.test.cjs tests/billing.test.cjs && pg_ctlcluster 15 main stop
 RUN npm prune --omit=dev --no-audit --no-fund
 FROM runtime-base
 COPY --from=build /app /app
