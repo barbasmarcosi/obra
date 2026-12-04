@@ -5,3 +5,5 @@
 .proposal-assessment{display:grid;gap:5px;padding:9px 10px;border-left:2px solid #789886;background:#f2f5ef;font-size:12px;line-height:1.45;color:#263b2c}.proposal-assessment small{color:#526358;font-size:11px}
 
 .fields textarea{width:100%;min-height:86px;resize:vertical;font:inherit;box-sizing:border-box}
+
+.photo-review{display:grid;gap:7px;padding:10px;background:#edf3eb;border-radius:8px;font-size:12px}.photo-review button{min-height:44px}.photo-review small{line-height:1.4}
