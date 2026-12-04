@@ -1,0 +1,5 @@
+.site.edition-8.custom-brand .site-cta{color:var(--accent-ink);background:var(--accent)}
+.site.edition-8.custom-brand .contact .site-cta{background:var(--dark);color:white}.site.edition-8.custom-brand.gallery .contact .site-cta{background:var(--accent);color:var(--accent-ink)}.site.edition-8.custom-brand.service .contact .site-cta{background:white;color:var(--action)}
+.site.edition-8.custom-brand .cinema .eyebrow i{background:var(--accent)}
+.site.edition-8.custom-brand .service-canvas-copy{color:white}
+.site.edition-8.custom-brand .rail-toolbar button:hover:not(:disabled){background:var(--accent);color:var(--accent-ink)}

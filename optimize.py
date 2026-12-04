@@ -13,6 +13,11 @@ try:
     im=im.convert('RGBA'); bg=im if logo else Image.new('RGB',im.size,'white')
     if not logo: bg.paste(im,mask=im.getchannel('A'))
     bg.save(sys.argv[1],format='WEBP',lossless=logo,quality=83,method=4)
+    if not logo:
+        for w in (480,800,1200):
+            if bg.width>w:
+                small=bg.resize((w,max(1,round(bg.height*w/bg.width))),Image.Resampling.LANCZOS)
+                small.save(sys.argv[1].removesuffix('.webp')+'-'+str(w)+'.webp',format='WEBP',quality=80,method=4)
     sample=bg.convert('RGBA').resize((32,32),Image.Resampling.BILINEAR)
     bins={k:0 for k in ('blue','green','warm','red','violet')}
     n=total=delta=0

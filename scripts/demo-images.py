@@ -16,6 +16,10 @@ def download(row):
                 img=ImageOps.exif_transpose(img).convert('RGB')
                 img=ImageOps.fit(img,(row['width'],row['height']),Image.Resampling.LANCZOS)
                 img.save(path,'JPEG',quality=86,optimize=True)
+                for w in (480,800,1200):
+                    if img.width>w:
+                        small=img.resize((w,max(1,round(img.height*w/img.width))),Image.Resampling.LANCZOS)
+                        small.save(path.with_name(path.stem+'-'+str(w)+'.jpg'),'JPEG',quality=80,optimize=True)
             print('DEMO IMAGE',row['file'],path.stat().st_size,flush=True)
             return
         except Exception as e:
